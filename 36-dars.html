@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Document</title>
+</head>
+
+<body>
+
+    ism<input id="input" type="text"> tel <input id="out" type="text">
+    <button onclick='generate()'> create </button>
+    <button onclick="tozalash()">barchasini tozalash</button>
+    <table id='table'>
+
+    </table>
+
+    <script>
+        let table = document.getElementById('table')
+
+        function generate() {
+            let tr = document.createElement('tr') // teg yaratish
+            let td = document.createElement('td')
+            let td2 = document.createElement('td')
+            let td3 = document.createElement('td')
+            let td4 = document.createElement('td')
+
+            // let soz = "salom" pastdagini bu varyantda yozsak, qotib qolgan soz yozgan bo'lamiz                                 
+            let soz = document.getElementById('input').value // Bu yerda esa, inputga yozilgan so'zni joyladik
+            let sozNode = document.createTextNode(soz) // so'zdan TextNode yaratish
+            td.appendChild(sozNode)     // tayyor bo'lgan so'zni 'teg' ga qo'shish
+
+            let soz2 = document.getElementById('out').value
+            let sozNode2 = document.createTextNode(soz2)
+            td2.appendChild(sozNode2)
+
+            let button = document.createElement('button')
+            sozz = document.createTextNode('ochirish')
+            button.appendChild(sozz)
+            td3.appendChild(button)
+
+
+
+            let tahrirlash = document.createElement('button')
+            sozz = document.createTextNode('tahrirlash')
+            tahrirlash.appendChild(sozz)
+            td4.appendChild(tahrirlash)
+
+
+            // tayyor bo'lgan td larni tr ga joylash
+            tr.appendChild(td)
+            tr.appendChild(td2)
+            tr.appendChild(td3)
+            tr.appendChild(td4)
+            // tayyor bo'lgan tr ni table ga joylash
+            table.appendChild(tr)
+        }
+        function tozalash() {
+            document.getElementById('out').value = ""
+            document.getElementById('input').value = ""
+            document.getElementById('table').innerHTML = ""
+
+
+
+
+
+
+
+        }
+    </script>
+</body>
+
+</html>
